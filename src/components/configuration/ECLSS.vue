@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div v-if="simLocation === 'mars'">
+        <div v-if="simLocation !== 'b2'">
             <label class="input-wrapper">
                 <div class="input-title" @click="setActiveRefEntry('ECLSS')">
                     Life Support <fa-icon :icon="['fa-solid','circle-info']" />

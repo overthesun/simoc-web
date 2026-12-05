@@ -10,12 +10,20 @@
             <dt v-if="parameters.game_id">Mission ID:</dt>
             <dd v-if="parameters.game_id">{{parameters.game_id}}</dd>
             <dt>Location:</dt>
-            <dd>{{stringFormatter(simLocation)}}</dd>
+            <dd>{{locationName}}</dd>
             <template v-if="simLocation === 'mars'">
                 <dt>Duration:</dt>
                 <dd>{{currentStepBuffer}}/{{getTotalMissionHours}} h</dd>
                 <dt>Mars days:</dt>
                 <dd>{{calcSols(currentStepBuffer-1)}}</dd>
+                <dt>Earth days:</dt>
+                <dd>{{calcDays(currentStepBuffer-1)}}</dd>
+            </template>
+            <template v-else-if="simLocation === 'moon'">
+                <dt>Duration:</dt>
+                <dd>{{currentStepBuffer}}/{{getTotalMissionHours}} h</dd>
+                <dt>Illumination:</dt>
+                <dd>{{locationInfo.dayNightCycle.moon}}</dd>
                 <dt>Earth days:</dt>
                 <dd>{{calcDays(currentStepBuffer-1)}}</dd>
             </template>
@@ -34,7 +42,7 @@
 
         <dl v-if="info_section == 'mission-config'">
             <dt>Location:</dt>
-            <dd>{{stringFormatter(simLocation)}}</dd>
+            <dd>{{locationName}}</dd>
             <template v-if="simLocation === 'b2'">
                 <dt>Start Date:</dt>
                 <dd>{{startDate.toLocaleDateString()}}</dd>
@@ -43,12 +51,12 @@
             <dd>{{configuration.duration.amount}} {{stringFormatter(configuration.duration.units)}}</dd>
             <dt>Food:</dt>
             <dd>{{configuration.food.amount}} {{configuration.food.units}}</dd>
-            <template v-if="simLocation === 'mars'">
+            <template v-if="simLocation === 'mars' || simLocation === 'moon'">
                 <dt>Crew Quarters:</dt>
                 <dd>{{stringFormatter(configuration.crewQuarters.type).split(' ').pop()}}</dd>
                 <dt>Greenhouse:</dt>
                 <dd>{{stringFormatter(configuration.greenhouse.type).split(' ').pop()}}</dd>
-                <dt>Solar PV Array:</dt>
+                <dt>{{simLocation === 'moon' ? 'Lunar Solar PV Array:' : 'Solar PV Array:'}}</dt>
                 <dd>{{configuration.powerGeneration.amount}} panels</dd>
                 <dt>Batteries:</dt>
                 <dd>{{configuration.powerStorage.amount}} {{configuration.powerStorage.units}}</dd>
@@ -75,9 +83,13 @@
 
         <dl v-if="info_section == 'location-info'">
             <dt>Location:</dt>
-            <dd>{{stringFormatter(simLocation)}}</dd>
-            <dt>Day length:</dt>
+            <dd>{{locationName}}</dd>
+            <dt>{{simLocation === 'moon' ? 'Rotation period:' : 'Day length:'}}</dt>
             <dd>{{locationInfo.dayLength[simLocation]}}</dd>
+            <template v-if="simLocation === 'moon'">
+                <dt>Illumination:</dt>
+                <dd>{{locationInfo.dayNightCycle.moon}}</dd>
+            </template>
             <dt>Surface Temperature:</dt>
             <dd>{{locationInfo.surfaceTemperature[simLocation]}}</dd>
             <dt>Solar Gain:</dt>
@@ -113,15 +125,38 @@ export default {
         return {
             info_section: 'mission-status',
             locationInfo: {
-                dayLength: {mars: '24h 37m 23s', b2: '24h'},
-                surfaceTemperature: {mars: '210 K | -63 °C | -81 °F', b2: '288 K | 15 °C | -60 °F'},
-                solarGain: {mars: '500 W/m²', b2: '2000 W/m²'},
-                atmosphericPressure: {mars: '0.636 kPa', b2: '101 kPa'},
-                gravity: {mars: '3.71 m/s²', b2: '9.81 m/s²'},
+                dayLength: {
+                    mars: '24h 37m 23s',
+                    moon: '27d 7h 43m (sidereal rotation)',
+                    b2: '24h',
+                },
+                dayNightCycle: {
+                    moon: 'Extended sunlight; shadows vary by terrain',
+                },
+                surfaceTemperature: {
+                    mars: '210 K | -63 °C | -81 °F',
+                    moon: 'Varies with sunlight and terrain',
+                    b2: '288 K | 15 °C | -60 °F',
+                },
+                solarGain: {
+                    mars: '500 W/m²',
+                    moon: 'Low-angle sunlight; terrain-dependent',
+                    b2: '2000 W/m²',
+                },
+                atmosphericPressure: {
+                    mars: '0.636 kPa', moon: 'Negligible (near vacuum)', b2: '101 kPa',
+                },
+                gravity: {mars: '3.71 m/s²', moon: '1.62 m/s²', b2: '9.81 m/s²'},
             },
         }
     },
     computed: {
+        locationName() {
+            if (this.simLocation === 'moon') {
+                return 'Moon (South Pole)'
+            }
+            return StringFormatter(this.simLocation)
+        },
         startDate() {
             if (this.simLocation === 'b2') {
                 return new Date(Date.parse(`${this.configuration.startDate} 00:00:00`))

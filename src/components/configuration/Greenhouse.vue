@@ -1,6 +1,6 @@
 <template>
     <div>
-        <label v-if="simLocation === 'mars'" class="input-wrapper">
+        <label v-if="simLocation !== 'b2'" class="input-wrapper">
             <div class="input-title" @click="setActiveRefEntry('Greenhouse')">
                 Greenhouse <fa-icon :icon="['fa-solid','circle-info']" />
             </div> <!-- On click make the value the active entry on the reference. Set the wiki as active.-->
@@ -254,7 +254,7 @@ export default {
             // validate and update greenhouse type
             const {greenhouse} = this.configuration
             const gh_is_valid = this.validValues.greenhouse_types.includes(greenhouse.type)
-            if (this.simLocation === 'mars') {
+            if (this.simLocation !== 'b2') {
                 this.$refs.greenhouse_type.setCustomValidity(
                     gh_is_valid ? '' : 'Please select a valid greenhouse type.'
                 )

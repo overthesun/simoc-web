@@ -243,7 +243,7 @@ export default {
         }
     }
 
-    .btn-mars, .btn-biosphere2 {
+    .btn-mars, .btn-moon, .btn-biosphere2 {
         background: transparent;
         background-size: cover;
         background-position: center;
@@ -260,6 +260,14 @@ export default {
 
         &:hover{
             background-image: linear-gradient(to bottom, rgba(180,180,180,0.1), rgba(100,100,100,0.3)), url(../../assets/Mars-Ft-Calgary.jpg);
+        }
+    }
+
+    .btn-moon {
+        background-image: linear-gradient(to bottom, rgba(180,180,180,0.25), rgba(100,100,100,0.35)), url(../../assets/Moon-Ft-Calgary.jpg);
+
+        &:hover{
+            background-image: linear-gradient(to bottom, rgba(180,180,180,0.05), rgba(100,100,100,0.15)), url(../../assets/Moon-Ft-Calgary.jpg);
         }
     }
 

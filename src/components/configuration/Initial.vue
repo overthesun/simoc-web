@@ -16,6 +16,7 @@
                 Mission Duration <fa-icon :icon="['fa-solid','circle-info']" />
             </div>
             <div v-if="simLocation === 'mars'" class="input-description">Select the duration of your stay on Mars.</div>
+            <div v-else-if="simLocation === 'moon'" class="input-description">Select the duration of your stay on the Moon.</div>
             <div v-else class="input-description">Select the duration of your stay at Biosphere 2.</div>
             <div class="input-initial-wrapper">
                 <input ref="duration" v-model="duration.amount" :min="duration_min" :max="duration_max"

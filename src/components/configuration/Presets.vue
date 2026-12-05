@@ -20,6 +20,9 @@ Future version should also automatically switch the selected preset to 'custom' 
             <div v-else-if="simLocation === 'b2'" class="input-description">
                 Employ preset configurations to explore and build on the <a class="reference-link" href="#" @click="setActiveRefEntry('Presets')">historical Biosphere 2 missions</a>.
             </div>
+            <div v-else class="input-description">
+                Start from a lunar South Pole mission template, then customize the habitat, crew, and power system.
+            </div>
             <div>
                 <div class="presets-dropdown">
                     <select ref="preset_dropdown" v-model="selected"
