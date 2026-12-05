@@ -6,7 +6,8 @@
             <div class="input-title" @click="setActiveRefEntry('PowerGeneration')">
                 Power Generation <fa-icon :icon="['fa-solid','circle-info']" />
             </div>
-            <div class="input-description">Select the number of solar photo-voltaic (PV) panels required to meet your daily power consumption, and to recharge the batteries for the night. See <a class="reference-link" href="#" @click="activeReference = 'Graphs'">graph at right</a>.</div>
+            <div v-if="simLocation === 'moon'" class="input-description">Select the number of lunar PV panels for a South Pole site. Elevated areas get extended sunlight; shadows vary by terrain. Size batteries for dark periods.</div>
+            <div v-else class="input-description">Select the number of solar photo-voltaic (PV) panels required to meet your daily power consumption, and to recharge the batteries for the night. See <a class="reference-link" href="#" @click="activeReference = 'Graphs'">graph at right</a>.</div>
             <div>
                 <!-- Use the retrieved generator value as the value for the field.
                      On change set the configuration store value -->
@@ -14,7 +15,8 @@
                         class="input-field-select" required @change="setEnergyHandler">
                     <!-- <option value='none' selected>None</option>
                     TODO: this is hardcoded on Mars and is currently the only option -->
-                    <option value="solar_pv_array_mars" selected>Solar PV Array</option>
+                    <option :value="simLocation === 'moon' ?
+                        'solar_pv_array_moon' : 'solar_pv_array_mars'" selected>Solar PV Array</option>
                 </select>
                 <label><input ref="generator_input" v-model="generator.amount" :min="generatorValues.min"
                               :max="generatorValues.max" class="input-field-number" type="number"
@@ -41,14 +43,19 @@
 
 <script>
 import {storeToRefs} from 'pinia'
+import {useDashboardStore} from '../../store/modules/DashboardStore'
 import {useWizardStore} from '../../store/modules/WizardStore'
 
 export default {
     setup() {
         const wizard = useWizardStore()
+        const dashboard = useDashboardStore()
         const {configuration, validValues, activeReference} = storeToRefs(wizard)
+        const {simLocation} = storeToRefs(dashboard)
         const {setEnergy, setActiveRefEntry} = wizard
-        return {configuration, validValues, setEnergy, setActiveRefEntry, activeReference}
+        return {
+            configuration, validValues, simLocation, setEnergy, setActiveRefEntry, activeReference,
+        }
     },
     data() {
         return {

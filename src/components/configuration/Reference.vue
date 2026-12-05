@@ -22,6 +22,10 @@ using v-for to populate all links with the title and the approriate value for th
             <i>You can click on the <fa-icon :icon="['fa-solid','circle-info']" />
                 icons on the left to navigate to the corresponding entries.</i>
         </ReferenceItem>
+        <ReferenceItem v-if="(activeRefEntry === 'Welcome') && (simLocation === 'moon')" heading="Welcome to the Moon">
+            <p>Design a habitat in the lunar South Pole region. Elevated terrain can receive extended sunlight, while local shadows vary with the terrain.</p>
+            <p>The simulation uses a general Moon model and does not calculate site-specific illumination or terrain effects.</p>
+        </ReferenceItem>
 
         <ReferenceItem v-if="(activeRefEntry === 'Presets') && (simLocation === 'mars')" heading="Presets">
             <p>The Presets are a means to explore simple configurations of the SIMOC simulation, to learn how the agents interact and affect each other over time. With Preset 1 you venture to Mars with one human, one <a class="reference-link" href="#" @click="setActiveRefEntry('ECLSS')">ECLSS</a>, and plenty of food rations for a 10 days mission. You’ll make it. But this is not a static system. Note how CO₂, O₂, food, and power change with time. As with all scientific studies, we encourage you to change one variable at a time. Next, modify this baseline by adding another human, or increase the stay without increasing the food rations. <i>What happens?</i></p>

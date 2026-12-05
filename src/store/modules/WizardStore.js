@@ -17,7 +17,7 @@ export const useWizardStore = defineStore('WizardStore', {
         // valid values and ranges for the form inputs
         // TODO: the valid values should probably be defined and sent by the server
         validValues: {
-            locations: ['mars', 'b2'],
+            locations: ['mars', 'moon', 'b2'],
             startDate: {
                 min: '1991-01-01',
                 max: '1995-12-31',
@@ -50,11 +50,11 @@ export const useWizardStore = defineStore('WizardStore', {
             // TODO: the list of plants is downloaded and should be cached
             // the valid range for plants is calculated dinamically
             concrete: {min: 0, max: 0.1},
-            generator_types: ['none', 'solar_pv_array_mars', 'b2_power_gen'],
+            generator_types: ['none', 'solar_pv_array_mars', 'solar_pv_array_moon', 'b2_power_gen'],
             generator: {min: 0, max: 5000},
             storage: {min: 0, max: 10000},
         },
-        defaultConfigs: {mars: 'one_human_radish', b2: 'b2_mission_1a'},
+        defaultConfigs: {mars: 'one_human_radish', moon: 'one_human', b2: 'b2_mission_1a'},
         emptyMarsConfig: {
             name: 'Default config',
             simdata_file: '',
@@ -64,6 +64,20 @@ export const useWizardStore = defineStore('WizardStore', {
             food: {type: 'food_storage', amount: null, units: 'kg'},
             eclss: {type: 'eclss', amount: null, units: ''},
             powerGeneration: {type: 'solar_pv_array_mars', amount: null, units: ''},
+            powerStorage: {type: 'power_storage', amount: null, units: 'kWh'},
+            crewQuarters: {type: 'none', amount: 0, units: ''},
+            greenhouse: {type: 'none', amount: 0, units: ''},
+            plantSpecies: [{type: '', amount: ''}],
+        },
+        emptyMoonConfig: {
+            name: 'Default config Moon',
+            simdata_file: '',
+            location: 'moon',
+            duration: {type: 'none', amount: null, units: 'day'},
+            humans: {type: 'human_agent', amount: null, units: ''},
+            food: {type: 'food_storage', amount: null, units: 'kg'},
+            eclss: {type: 'eclss', amount: null, units: ''},
+            powerGeneration: {type: 'solar_pv_array_moon', amount: null, units: ''},
             powerStorage: {type: 'power_storage', amount: null, units: 'kWh'},
             crewQuarters: {type: 'none', amount: 0, units: ''},
             greenhouse: {type: 'none', amount: 0, units: ''},
@@ -217,6 +231,22 @@ export const useWizardStore = defineStore('WizardStore', {
                 greenhouse: {type:'greenhouse_small', amount:1, units:''},
                 plantSpecies: [{type:'wheat', amount:100}],
             },*/
+        },
+        moon_presets: {
+            one_human: {
+                name: '1 Lunar Explorer + ECLSS',
+                simdata_file: '',
+                location: 'moon',
+                duration: {type: 'none', amount: 30, units: 'day'},
+                humans: {type: 'human_agent', amount: 1, units: ''},
+                food: {type: 'food_storage', amount: 50, units: 'kg'},
+                crewQuarters: {type: 'crew_habitat_small', amount: 1, units: ''},
+                eclss: {type: 'eclss', amount: 1, units: ''},
+                powerGeneration: {type: 'solar_pv_array_moon', amount: 30, units: ''},
+                powerStorage: {type: 'power_storage', amount: 1000, units: 'kWh'},
+                greenhouse: {type: 'none', amount: 0, units: ''},
+                plantSpecies: [{type: '', amount: ''}],
+            },
         },
         b2_presets: {
             b2_mission_1a: {
@@ -408,12 +438,20 @@ export const useWizardStore = defineStore('WizardStore', {
         },
         getPresets: state => location => {
             // return an object with all the presets for the given location
-            const presets = location === 'b2' ? state.b2_presets : state.mars_presets
+            const presets = {
+                mars: state.mars_presets,
+                moon: state.moon_presets,
+                b2: state.b2_presets,
+            }[location]
             return presets
         },
         getEmptyConfig: state => location => {
             // return a copy of the empty config for the given location
-            const emptyconfig = location === 'b2' ? state.emptyB2Config : state.emptyMarsConfig
+            const emptyconfig = {
+                mars: state.emptyMarsConfig,
+                moon: state.emptyMoonConfig,
+                b2: state.emptyB2Config,
+            }[location]
             return JSON.parse(JSON.stringify(emptyconfig))
         },
     },

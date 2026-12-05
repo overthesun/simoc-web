@@ -104,7 +104,7 @@ export const useDashboardStore = defineStore('DashboardStore', {
             }
         },
         getLayoutName(state) {
-            // return the panel layout name, either `sim:mars`, `sim:b2`, or `live`
+            // return the panel layout name, such as `sim:mars`, `sim:moon`, `sim:b2`, or `live`
             if (state.currentMode === 'sim') {
                 return `${state.currentMode}:${state.simLocation}`
             } else {
@@ -288,6 +288,10 @@ export const useDashboardStore = defineStore('DashboardStore', {
         setDefaultPanels(layout) {
             this.activePanels = {
                 'sim:mars': [
+                    'MissionInfo', 'ProductionConsumption:kwh', 'StorageLevels',
+                    'InhabitantsStatus', 'ProductionConsumption:co2', 'AtmosphericMonitors',
+                ],
+                'sim:moon': [
                     'MissionInfo', 'ProductionConsumption:kwh', 'StorageLevels',
                     'InhabitantsStatus', 'ProductionConsumption:co2', 'AtmosphericMonitors',
                 ],

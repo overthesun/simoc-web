@@ -14,7 +14,7 @@
                             <Inhabitants ref="inhabitants" />
                             <ECLSS ref="eclss" />
                             <Greenhouse ref="greenhouse" />
-                            <Energy v-if="simLocation === 'mars'" ref="energy" />
+                            <Energy v-if="simLocation !== 'b2'" ref="energy" />
                             <!--
                             This works, but breaks the $refs (i.e. this.$refs works, but not this.$refs.component.$refs)
                             <component :is="formName" v-for="formName in forms" :ref="formName.toLowerCase()" />
@@ -53,6 +53,7 @@ import {ConfigurationMenu, Presets, Initial, Inhabitants, ECLSS,
 import {idleMixin} from '../javascript/mixins'
 import b2Url from '@/assets/b2-bg.jpg'
 import marsUrl from '@/assets/mars-bg.jpg'
+import moonUrl from '@/assets/moon-bg.jpg'
 
 export default {
     components: {
@@ -113,6 +114,8 @@ export default {
         bgImage() {
             if (this.simLocation === 'b2') {
                 return b2Url
+            } else if (this.simLocation === 'moon') {
+                return moonUrl
             } else {
                 return marsUrl
             }
@@ -179,7 +182,7 @@ export default {
             // load cached simdata if the user selects a preset
             const presets = this.getPresets(this.simLocation)
             const preset_name = this.$refs.presets.$refs.preset_dropdown.value
-            if (preset_name in presets) {
+            if (preset_name in presets && presets[preset_name].simdata_file) {
                 let data
                 try {
                     if (this.simLocation === 'b2') {

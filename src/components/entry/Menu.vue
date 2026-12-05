@@ -9,6 +9,7 @@
             </template>
             <template #entry-main>
                 <button form="login-form" class="btn-normal btn-mars" @click="toConfiguration('mars')">MARS</button>
+                <button form="login-form" class="btn-normal btn-moon" @click="toConfiguration('moon')">MOON</button>
                 <button form="login-form" class="btn-normal btn-biosphere2" @click="toConfiguration('b2')">BIOSPHERE 2</button>
                 <button form="login-form" class="btn-normal" @click="uploadSimData">LOAD SIMULATION DATA</button>
                 <!-- <button :class="{'hidden': !showAgentEditor}" form="login-form" class="btn-normal"

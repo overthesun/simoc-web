@@ -1,6 +1,6 @@
 <template>
     <div>
-        <label v-if="simLocation === 'mars'" class="input-wrapper">
+        <label v-if="simLocation !== 'b2'" class="input-wrapper">
             <div class="input-title" @click="setActiveRefEntry('CrewQuarters')">
                 Crew Quarters <fa-icon :icon="['fa-solid','circle-info']" />
             </div>
@@ -33,7 +33,7 @@
                 Inhabitants <fa-icon :icon="['fa-solid','circle-info']" />
             </div>  <!-- On click make the value the active entry on the reference. Set the wiki as active.-->
             <div class="input-description">The number of
-                {{{'mars': 'astronaut explorers', 'b2': 'biospherians'}[simLocation]}}
+                {{{'mars': 'mars explorers', 'moon': 'lunar explorers', 'b2': 'biospherians'}[simLocation]}}
                 to live in your habitat.</div>
             <input ref="humans" v-model="humans.amount" :min="ranges.humans.min" :max="ranges.humans.max"
                    class="input-field-number" type="number" pattern="^\d+$" placeholder="Quantity"
@@ -100,7 +100,7 @@ export default {
         // when a config file is uploaded
         'configuration.crewQuarters': {
             handler() {
-                if (this.simLocation === 'mars') {
+                if (this.simLocation !== 'b2') {
                     const {crewQuarters} = this.configuration
                     // TODO: maybe the amount should be a hidden field
                     if (crewQuarters.type === 'none') {
@@ -121,7 +121,7 @@ export default {
         'configuration.humans.amount': function() {
             const {humans} = this.configuration
             this.humans = humans
-            if (this.simLocation === 'mars') {
+            if (this.simLocation !== 'b2') {
                 // if we have humans, check that the crew quarter is selected before checking the ranges
                 const crew_quarters_are_invalid = (this.crewQuarters.type === 'none' ||
                                                    !this.$refs.crew_quarters_type.checkValidity())

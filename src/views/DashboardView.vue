@@ -17,6 +17,7 @@ import {useLiveStore} from '../store/modules/LiveStore'
 import {useModalStore} from '../store/modules/ModalStore'
 import b2Url from '@/assets/b2-bg.jpg'
 import marsUrl from '@/assets/mars-bg.jpg'
+import moonUrl from '@/assets/moon-bg.jpg'
 
 export default {
     mixins: [idleMixin],
@@ -115,6 +116,8 @@ export default {
             // return the imported static urls for the page backgrounds of mars and earth
             if (this.simLocation === 'b2') {
                 return b2Url
+            } else if (this.simLocation === 'moon') {
+                return moonUrl
             } else {
                 return marsUrl
             }
