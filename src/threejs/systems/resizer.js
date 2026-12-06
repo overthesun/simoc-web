@@ -8,6 +8,7 @@ class Resizer {
         this.hookup = this.hookup.bind(this)
         this.unhook = this.unhook.bind(this)
         this.setSize = this.setSize.bind(this)
+        this.resizeObserver = new ResizeObserver(this.setSize)
         addHookup({
             name: 'resizer',
             hookup: this.hookup,
@@ -18,6 +19,9 @@ class Resizer {
     setSize() {
         const width = this.container.offsetWidth
         const height = this.container.offsetHeight
+        if (!width || !height) {
+            return
+        }
         const aspectRatio = width / height
         this.camera.aspect = aspectRatio
         this.camera.updateProjectionMatrix()
@@ -27,10 +31,12 @@ class Resizer {
 
     hookup() {
         window.addEventListener('resize', this.setSize)
+        this.resizeObserver.observe(this.container)
     }
 
     unhook() {
         window.removeEventListener('resize', this.setSize)
+        this.resizeObserver.disconnect()
     }
 }
 
