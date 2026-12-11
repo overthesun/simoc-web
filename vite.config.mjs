@@ -31,6 +31,7 @@ export default defineConfig({
                 target: 'http://nginx:8000',
                 changeOrigin: true,
                 secure: false,
+                ws: true,
             },
         },
     },
