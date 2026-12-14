@@ -47,13 +47,12 @@ export default {
         const {
             maxStepBuffer, loadFromSimData, currentMode, kioskMode, parameters, isLive, simLocation,
         } = storeToRefs(dashboard)
-        const {surveyWasPrompted} = storeToRefs(modal)
         const {setSimulationData} = dashboard
         const {setConfiguration, setLiveConfig} = wizard
         const {alert} = modal
         return {
             maxStepBuffer, loadFromSimData, currentMode, kioskMode, parameters, isLive, simLocation,
-            setSimulationData, setConfiguration, setLiveConfig, surveyWasPrompted,
+            setSimulationData, setConfiguration, setLiveConfig,
             alert,
         }
     },
@@ -142,7 +141,6 @@ export default {
             // }
             if (e.ctrlKey && e.key === 'k') {
                 e.preventDefault()  // prevent event from propagating to browser
-                this.surveyWasPrompted = true  // do not prompt with survey in kiosk mode
                 this.kioskMode = true
                 this.$router.push('/')
             }

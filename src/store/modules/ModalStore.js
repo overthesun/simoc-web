@@ -24,9 +24,6 @@ export const useModalStore = defineStore('ModalStore', {
         modalActive: false,
         modalParams: {},
 
-        // Prompt user to take survey once, the first time they navigate back from the dashboard.
-        surveyWasPrompted: false,
-
         // Dashboard has gone idle, present timeout modal
         countdownEnded: false,  //  Used to prevent back navigation to load timeout modal.
         timeoutCallback: null,  //  Timeout callback next() set in BaseDashboard.
@@ -145,10 +142,7 @@ export const useModalStore = defineStore('ModalStore', {
         },
         // Show the user survey. Typically used by a 'Give Feedback' button.
         showSurvey(payload) {
-            const {prompt, onUnload} = payload
-            if (prompt) {
-                this.surveyWasPrompted = true
-            }
+            const {onUnload} = payload
             this.setModalParams({
                 logo: true,
                 title: 'Survey',

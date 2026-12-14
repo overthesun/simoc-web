@@ -11,6 +11,7 @@
                 file-name="simoc-config.json" />
             <UploadConfig :handle-file="handleUpload" />
             <button @click="resetConfigHandler">Reset Configuration</button>
+            <button @click="leaveFeedback">Leave feedback</button>
             <Logout />
         </template>
         <template v-else #menu-buttons>
@@ -57,6 +58,10 @@ export default {
         },
     },
     methods: {
+        leaveFeedback() {
+            window.open('https://simoc.space/about/contact/', '_blank')
+        },
+
         handleUpload(json_config) {
             this.setConfiguration(json_config, this.simLocation)
         },
