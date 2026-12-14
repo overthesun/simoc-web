@@ -6,6 +6,8 @@ export const useWizardStore = defineStore('WizardStore', {
         dashboard: useDashboardStore(),
         // stores the configuration values
         configuration: {},
+        // which configuration panel is shown on narrow screens
+        activePanel: 'configuration',
         // which window on the reference side is active
         activeReference: 'Layout',  // see also resetConfigDefault below
         // which entry is currently active within the reference
@@ -506,11 +508,13 @@ export const useWizardStore = defineStore('WizardStore', {
         setActiveRefEntry(value) {
             // This is set here so I don't have to call it on every link.
             // It is redundant for the table of contents navigation.
+            this.activePanel = 'reference'
             this.activeReference = 'Reference'
             this.activeRefEntry = value
         },
         resetConfigDefault(location) {
             this.configuration = this.getDefaultPreset(location)
+            this.activePanel = 'configuration'
             this.activeReference = location === 'mars' ? 'Layout' : 'Reference'
             this.activeRefEntry = 'Welcome'
         },

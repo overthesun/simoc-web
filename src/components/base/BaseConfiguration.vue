@@ -12,9 +12,16 @@ menu button being present on other unrelated configurations.
 <template>
     <div class="configuration-wrapper">
         <!-- The form side of the wizard screen -->
-        <section class="wizard-wrapper">
-            <header>SIMULATION CONFIGURATION</header>
-            <main class="main main-wizard">
+        <section :class="{'is-active': activePanel === 'configuration'}" class="wizard-wrapper">
+            <header>
+                <h2 class="section-title">SIMULATION CONFIGURATION</h2>
+                <button class="section-toggle" type="button" aria-controls="configuration-content"
+                        :aria-expanded="activePanel === 'configuration'"
+                        @click="activePanel = activePanel === 'configuration' ? 'reference' : 'configuration'">
+                    SIMULATION CONFIGURATION
+                </button>
+            </header>
+            <main id="configuration-content" class="main main-wizard">
                 <slot name="main-wizard-input" />
             </main>
             <footer class="footer">
@@ -22,8 +29,15 @@ menu button being present on other unrelated configurations.
             </footer>
         </section>
         <!-- The reference side of the wizard screen -->
-        <section class="reference-wrapper">
-            <header>REFERENCE</header>
+        <section :class="{'is-active': activePanel === 'reference'}" class="reference-wrapper">
+            <header>
+                <h2 class="section-title">REFERENCE</h2>
+                <button class="section-toggle" type="button" aria-controls="reference-content"
+                        :aria-expanded="activePanel === 'reference'"
+                        @click="activePanel = activePanel === 'configuration' ? 'reference' : 'configuration'">
+                    REFERENCE
+                </button>
+            </header>
             <!--
               This is the navigation section at the top of the wizard reference.
               class-binding to a universal variable is used to dictate which one is set to active.
@@ -44,7 +58,7 @@ menu button being present on other unrelated configurations.
                          Enabled Once Recommended Is Completed
                 <div class='option-item option-item-disabled'>RECOMMENDED</div>-->
             </nav>
-            <main class="main main-reference">
+            <main id="reference-content" class="main main-reference">
                 <slot name="main-wizard-reference" />
             </main>
             <footer class="footer">
@@ -64,8 +78,8 @@ export default {
         const wizard = useWizardStore()
         const dashboard = useDashboardStore()
         const {simLocation} = storeToRefs(dashboard)
-        const {activeReference} = storeToRefs(wizard)
-        return {activeReference, simLocation}
+        const {activeReference, activePanel} = storeToRefs(wizard)
+        return {activeReference, activePanel, simLocation}
     },
 }
 </script>
@@ -78,7 +92,7 @@ export default {
     max-width: 1200px;
     margin: auto;
     display: grid;
-    grid-template-columns: 50% 50%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: minmax(0,1fr);
     box-sizing: border-box;
     background-color: #1e1e1eaa;
@@ -110,6 +124,23 @@ export default {
 }
 
     header {
+        min-width: 0;
+        width: 100%;
+        position: relative;
+
+        &:after {
+            position: absolute;
+            content: "";
+            display: block;
+            width: 100%;
+            border-bottom: 2px solid #999;
+            left: 0;
+            top: 100%;
+            margin-top: 16px;
+        }
+    }
+
+    .section-title, .section-toggle {
         font-family: "Nasalization", "Open Sans", sans-serif;
         font-weight: 200;
         font-size: 22px;
@@ -117,17 +148,19 @@ export default {
         justify-content:flex-start;
         align-items:center;
         position:relative;
+        margin: 0;
+    }
 
-       &:after{
-            position:absolute;
-            content:"";
-            display:block;
-            width:100%;
-            border-bottom:2px solid #999;
-            left:0;
-            top:100%;
-            margin-top:16px;
+    .section-title {
+        text-decoration: none;
+
+        &:after {
+            content: none;
         }
+    }
+
+    .section-toggle {
+        display: none;
     }
 
     .section-select{
@@ -204,4 +237,83 @@ export default {
             color:#999;
         }
     }
+
+@media (max-width: 899px) {
+    .configuration-wrapper {
+        height: 100%;
+        min-height: 0;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        border-radius: 0;
+    }
+
+    .wizard-wrapper, .reference-wrapper {
+        height: auto;
+        min-height: 0;
+        width: auto;
+        flex: 0 0 48px;
+        padding: 0 16px;
+        overflow: hidden;
+    }
+
+    .wizard-wrapper.is-active, .reference-wrapper.is-active {
+        flex: 1 1 auto;
+        padding: 16px;
+    }
+
+    .reference-wrapper.is-active .main-reference {
+        min-height: 0;
+    }
+
+    .wizard-wrapper:not(.is-active) > :not(header),
+    .reference-wrapper:not(.is-active) > :not(header) {
+        display: none;
+    }
+
+    .wizard-wrapper:not(.is-active) header,
+    .reference-wrapper:not(.is-active) header {
+        height: 100%;
+    }
+
+    .section-title {
+        display: none;
+    }
+
+    .section-toggle {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+
+        &:after {
+            content: "";
+            width: 9px;
+            height: 9px;
+            margin-left: auto;
+            margin-right: 4px;
+            border-right: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+            transform: translateY(-2px) rotate(45deg);
+            transition: transform .2s ease;
+        }
+
+        &[aria-expanded="true"]:after {
+            transform: translateY(2px) rotate(225deg);
+        }
+    }
+
+    .section-toggle:focus-visible {
+        outline: 2px solid lightgreen;
+        outline-offset: 3px;
+    }
+}
 </style>
