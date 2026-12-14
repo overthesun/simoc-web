@@ -13,8 +13,6 @@ to the entry screens to prevent this from popping up on repeat vistors.
         <BaseEntry v-if="!kioskMode">
             <template #entry-main>
                 <div class="welcome-wrapper">
-                    <p class="welcome-title">WELCOME TO SIMOC</p>
-
                     <p>SIMOC is a Scalable, Interactive Model of an Off-world Community
                        built from authentic NASA data.</p>
 
