@@ -28,9 +28,9 @@ to the entry screens to prevent this from popping up on repeat vistors.
                        read and agree to the <a class="link"
                        href="https://simoc.space/about/end-user-license-agreement/" target="_blank">
                        End User License Agreement</a>. You will have the choice of a Guest or
-                       User Account if you desire to store session data. No personal information
+                       User Account to store session data. No personal information
                        will be stored or used by the developer <a class="link"
-                       href="https://overthesun.com/" target="_blank">Over the Sun, LLC.</a>.</p>
+                       href="https://overthesun.com/" target="_blank">Over the Sun, LLC</a>.</p>
                 </div>
             </template>
 
