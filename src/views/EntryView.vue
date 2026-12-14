@@ -19,7 +19,7 @@ export default {
     width: 95%;
     height: 95%;
     max-width: 480px;
-    max-height: 600px;
+    max-height: 640px;
     margin: 0 auto;
     background-color: #1e1e1eaa;
     border: 1px solid #666;

@@ -55,20 +55,7 @@ export default {
                     confirmCallback: () => next(),
                 })
             }
-            // Prompt user to take the feedback survey *only* the first time (per session)
-            if (!this.surveyWasPrompted && !this.kioskMode &&
-                import.meta.env.MODE !== 'development') {
-                this.confirm({
-                    message: 'Thanks for using SIMOC!\nWould you like to leave us feedback?',
-                    confirmCallback: () => {
-                        window.open('https://simoc.space/about/contact/', '_blank')
-                        next()
-                    },
-                    cancelCallback: () => next(),
-                })
-            } else {
-                confirmExit()
-            }
+            confirmExit()
         }
     },
 
@@ -84,7 +71,7 @@ export default {
         } = storeToRefs(dashboard)
         const {getTotalMissionHours} = storeToRefs(wizard)
         const {bundleNum, initBundleNum} = storeToRefs(liveStore)
-        const {surveyWasPrompted, countdownEnded} = storeToRefs(modal)
+        const {countdownEnded} = storeToRefs(modal)
         const {
             setMinStepNumber, initGame, parseStep, startTimer, pauseTimer,
             stopTimer, setCurrentStepBuffer, setStopped,
@@ -99,7 +86,7 @@ export default {
             setMinStepNumber, initGame, parseStep, startTimer, pauseTimer,
             stopTimer, setCurrentStepBuffer, setStopped, getTotalMissionHours,
             setLiveConfig, bundleNum, initBundleNum,
-            setHabitatInfo, setSensorInfo, parseData, surveyWasPrompted, countdownEnded,
+            setHabitatInfo, setSensorInfo, parseData, countdownEnded,
             confirm, stopCountdownTimer,
         }
     },
