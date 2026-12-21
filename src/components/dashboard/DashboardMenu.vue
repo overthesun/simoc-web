@@ -16,6 +16,7 @@ use some of these features.
             <button @click="downloadSimData">Download Simulation Data</button>
             <button @click="savePanelsLayout">Save Panels Layout</button>
             <button @click="resetPanelsLayout">Reset Panels Layout</button>
+            <button @click="leaveFeedback">Leave feedback</button>
             <button class="btn-warning btn-logout" @click="logout">Log Out</button>
         </template>
         <template v-else #menu-buttons>
@@ -77,6 +78,10 @@ export default {
         }
     },
     methods: {
+        leaveFeedback() {
+            window.open('https://simoc.space/about/contact/', '_blank')
+        },
+
         // Stop Simulation button, this stops the timers and the simulation
         async stopSimulation() {
             // currently disabled

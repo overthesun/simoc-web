@@ -27,10 +27,6 @@
             <a class="link" target="_blank" href="mailto:bugs@simoc.space?subject=SIMOC%20Bug%3A%20">
                 Report Bug
             </a>
-            <a class="link" title="End User License Agreement" target="_blank"
-               href="https://simoc.space/end-user-license-agreement/">
-                EULA
-            </a>
         </footer>
         <div v-if="!is_ngs" id="branch">
             {{env.MODE}} build
