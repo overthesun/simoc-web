@@ -40,7 +40,7 @@
     "@vitest/eslint-plugin": "^1.6.27",
     "@vue/test-utils": "^2.6.0",
     "eslint": "^10.13.0",
-    "eslint-plugin-vue": "^10.11.1",
+    "eslint-plugin-vue": "^10.14.0",
     "globals": "^17.13.0",
     "happy-dom": "^21.0.4",
     "resize-observer-polyfill": "^1.5.1",
